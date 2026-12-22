@@ -1,3 +1,5 @@
+
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -6,157 +8,620 @@
   <meta name="theme-color" content="#0b0e14">
   <meta name="description" content="PraCorsair AI Studio — connect your YouTube channel and inspect accessible video information.">
   <title>PraCorsair AI Studio</title>
+
   <style>
-    :root{color-scheme:dark;--bg:#0b0e14;--panel:#151c28;--line:#2b374a;--gold:#d9b76e;--muted:#aab5c5;--green:#58b98a;--amber:#e3a34b}
-    *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#1a2231 0,#0b0e14 40%);color:#f2f4f8;font:15px system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-    header{padding:24px 18px;border-bottom:1px solid var(--line);background:#111824dd}.wrap{max-width:900px;margin:auto;padding:16px}.brand{color:var(--gold);letter-spacing:.24em;font-weight:800;font-size:11px}h1{font-size:27px;margin:8px 0}h2{font-size:18px;margin:0 0 10px}p,.muted{color:var(--muted);line-height:1.55}.card{background:linear-gradient(145deg,#182130,#111721);border:1px solid var(--line);border-radius:16px;padding:17px;margin:13px 0;box-shadow:0 10px 28px #0003}
-    button,input{font:inherit}button{border:0;border-radius:10px;padding:12px 15px;background:var(--gold);color:#16130b;font-weight:750;cursor:pointer}button.secondary{background:#29364a;color:#fff}button:disabled{opacity:.45;cursor:not-allowed}input[type=text]{width:100%;padding:13px;border-radius:10px;border:1px solid #3a475b;background:#0e141e;color:white;margin:8px 0}.row{display:flex;gap:8px;flex-wrap:wrap}.row button{flex:1}.status{padding:11px;border-left:3px solid var(--gold);background:#0e141e;border-radius:6px;margin:10px 0;color:#dce3ed;overflow-wrap:anywhere}.ok{border-color:var(--green)}.warn{border-color:var(--amber)}.item{padding:11px 0;border-bottom:1px solid #2a3545}.item:last-child{border:0}.item b{display:block;margin-bottom:4px}.pill{display:inline-block;color:var(--gold);border:1px solid #68572f;border-radius:99px;padding:3px 8px;font-size:12px}.links{display:flex;gap:15px;flex-wrap:wrap;margin:24px 0 10px}.links a,a{color:#e4c77f}small{color:#97a5b8}.hidden{display:none}
-    @media(max-width:520px){h1{font-size:23px}.row{flex-direction:column}}
+    :root {
+      color-scheme: dark;
+      --bg: #0b0e14;
+      --panel: #151c28;
+      --line: #2b374a;
+      --gold: #d9b76e;
+      --muted: #aab5c5;
+      --green: #58b98a;
+      --amber: #e3a34b;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: radial-gradient(circle at 80% 0%, #1a2231 0, #0b0e14 40%);
+      color: #f2f4f8;
+      font: 15px system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    }
+
+    header {
+      padding: 24px 18px;
+      border-bottom: 1px solid var(--line);
+      background: #111824dd;
+    }
+
+    .wrap {
+      max-width: 900px;
+      margin: auto;
+      padding: 16px;
+    }
+
+    .brand {
+      color: var(--gold);
+      letter-spacing: .24em;
+      font-weight: 800;
+      font-size: 11px;
+    }
+
+    h1 { font-size: 27px; margin: 8px 0; }
+    h2 { font-size: 18px; margin: 0 0 10px; }
+
+    p, .muted {
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .card {
+      background: linear-gradient(145deg, #182130, #111721);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 17px;
+      margin: 13px 0;
+      box-shadow: 0 10px 28px #0003;
+    }
+
+    button, input { font: inherit; }
+
+    button {
+      border: 0;
+      border-radius: 10px;
+      padding: 12px 15px;
+      background: var(--gold);
+      color: #16130b;
+      font-weight: 750;
+      cursor: pointer;
+    }
+
+    button.secondary {
+      background: #29364a;
+      color: #fff;
+    }
+
+    button:disabled {
+      opacity: .45;
+      cursor: not-allowed;
+    }
+
+    input[type=text] {
+      width: 100%;
+      padding: 13px;
+      border-radius: 10px;
+      border: 1px solid #3a475b;
+      background: #0e141e;
+      color: white;
+      margin: 8px 0;
+    }
+
+    .row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .row button { flex: 1; }
+
+    .status {
+      padding: 11px;
+      border-left: 3px solid var(--gold);
+      background: #0e141e;
+      border-radius: 6px;
+      margin: 10px 0;
+      color: #dce3ed;
+      overflow-wrap: anywhere;
+    }
+
+    .ok { border-color: var(--green); }
+    .warn { border-color: var(--amber); }
+
+    .item {
+      padding: 11px 0;
+      border-bottom: 1px solid #2a3545;
+    }
+
+    .item:last-child { border: 0; }
+    .item b { display: block; margin-bottom: 4px; }
+
+    .pill {
+      display: inline-block;
+      color: var(--gold);
+      border: 1px solid #68572f;
+      border-radius: 99px;
+      padding: 3px 8px;
+      font-size: 12px;
+    }
+
+    .links {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin: 24px 0 10px;
+    }
+
+    .links a, a { color: #e4c77f; }
+    small { color: #97a5b8; }
+    .hidden { display: none; }
+
+    @media(max-width:520px) {
+      h1 { font-size: 23px; }
+      .row { flex-direction: column; }
+    }
   </style>
+
+  <!-- Google Identity Services -->
   <script src="https://accounts.google.com/gsi/client" async defer></script>
-  <script src="config.js"></script>
+
+  <!-- OAuth configuration: public Client ID only -->
+  <script>
+    window.PRA_CORSAIR_CONFIG = {
+      googleClientId: "785431379308-340ndcjiu438s8qv5bvp32r1hig37me3.apps.googleusercontent.com"
+    };
+  </script>
 </head>
+
 <body>
-<header><div class="wrap"><div class="brand">PRA CORSAIR</div><h1>AI Studio</h1><p>Private channel library access and YouTube video metadata inspection. Editing and rendering are separate steps and are not provided by this connector page.</p></div></header>
+
+<header>
+  <div class="wrap">
+    <div class="brand">PRA CORSAIR</div>
+    <h1>AI Studio</h1>
+    <p>
+      Connect your YouTube channel and inspect accessible video information.
+      Editing and rendering are separate steps.
+    </p>
+  </div>
+</header>
+
 <main class="wrap">
+
   <section class="card">
-    <div class="row" style="align-items:center"><div style="flex:2"><span class="pill">CHANNEL CONNECTOR · TEST BUILD</span><h2 style="margin-top:10px">1. Connect your YouTube account</h2></div><button id="connectBtn" disabled>Connect Google account</button></div>
-    <div id="authStatus" class="status warn">OAuth client ID has not been configured yet.</div>
+    <div class="row" style="align-items:center">
+      <div style="flex:2">
+        <span class="pill">CHANNEL CONNECTOR · TEST BUILD</span>
+        <h2 style="margin-top:10px">1. Connect your YouTube account</h2>
+      </div>
+      <button id="connectBtn" disabled>Connect Google account</button>
+    </div>
+
+    <div id="authStatus" class="status warn">
+      Initialising Google sign-in…
+    </div>
+
     <div id="channelInfo" class="muted"></div>
     <button id="disconnectBtn" class="secondary hidden">Disconnect</button>
   </section>
+
   <section class="card">
-    <h2>2. Your channel uploads</h2><p class="muted">After sign-in, this reads your channel's uploads playlist using the YouTube Data API. It displays video metadata only; it does not download video files.</p>
-    <div id="libraryStatus" class="status">Not connected.</div><div id="videoList"></div>
+    <h2>2. Your channel uploads</h2>
+    <p class="muted">
+      This reads your channel's uploads playlist using the YouTube Data API.
+      It displays video metadata only; it does not download video files.
+    </p>
+    <div id="libraryStatus" class="status">Not connected.</div>
+    <div id="videoList"></div>
     <button id="moreBtn" class="secondary hidden">Load more uploads</button>
   </section>
+
   <section class="card">
     <h2>3. Inspect a YouTube link</h2>
-    <input id="videoUrl" type="text" placeholder="Paste a YouTube watch, Shorts, live or youtu.be URL">
-    <div class="row"><button id="inspectBtn">Inspect link</button><button id="clearBtn" class="secondary">Clear</button></div>
-    <div id="inspectStatus" class="status">Waiting for a video URL.</div><div id="inspectMeta" class="muted"></div>
+    <input id="videoUrl" type="text"
+      placeholder="Paste a YouTube watch, Shorts, live or youtu.be URL">
+
+    <div class="row">
+      <button id="inspectBtn">Inspect link</button>
+      <button id="clearBtn" class="secondary">Clear</button>
+    </div>
+
+    <div id="inspectStatus" class="status">Waiting for a video URL.</div>
+    <div id="inspectMeta" class="muted"></div>
   </section>
+
   <section class="card">
     <h2>What this connector can and cannot do</h2>
-    <div class="status ok"><b>Implemented in this test build</b><br>Google OAuth token sign-in, channel identity lookup, uploads playlist listing, video metadata lookup, public oEmbed fallback.</div>
-    <div class="status warn"><b>Not implemented here</b><br>Downloading YouTube video streams, extracting frames from YouTube URLs, transcript retrieval, semantic AI scene analysis, Shorts rendering, 4K upscaling, or publishing videos.</div>
-    <p class="muted">For visual editing, select an original recording file that you own or are authorised to use. This page requests read-only YouTube access and does not publish content.</p>
+
+    <div class="status ok">
+      <b>Implemented in this test build</b><br>
+      Google OAuth token sign-in, channel identity lookup, uploads playlist
+      listing, video metadata lookup and public oEmbed fallback.
+    </div>
+
+    <div class="status warn">
+      <b>Not implemented here</b><br>
+      Downloading YouTube video streams, extracting frames from YouTube URLs,
+      transcript retrieval, semantic AI scene analysis, Shorts rendering,
+      4K upscaling or publishing videos.
+    </div>
+
+    <p class="muted">
+      For visual editing, select an original recording file that you own
+      or are authorised to use. This page requests read-only YouTube access
+      and does not publish content.
+    </p>
   </section>
-  <footer class="links"><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms</a><a href="https://github.com/pracrosair/Pra-ai-studio" target="_blank" rel="noopener">Source repository</a></footer>
+
+  <footer class="links">
+    <a href="privacy.html">Privacy policy</a>
+    <a href="terms.html">Terms</a>
+    <a href="https://github.com/pracrosair/Pra-ai-studio"
+       target="_blank" rel="noopener">Source repository</a>
+  </footer>
+
   <small>PraCorsair AI Studio · Personal test deployment</small>
+
 </main>
+
 <script>
 (() => {
   'use strict';
+
   const $ = id => document.getElementById(id);
   const config = window.PRA_CORSAIR_CONFIG || {};
+
   let tokenClient = null;
   let accessToken = null;
   let uploadsPlaylistId = null;
   let nextPageToken = null;
 
   function status(id, message, kind) {
-    const el = $(id); el.className = 'status' + (kind ? ' ' + kind : ''); el.textContent = message;
+    const el = $(id);
+    el.className = 'status' + (kind ? ' ' + kind : '');
+    el.textContent = message;
   }
-  function safeText(tag, text) { const el = document.createElement(tag); el.textContent = text || ''; return el; }
+
+  function safeText(tag, text) {
+    const el = document.createElement(tag);
+    el.textContent = text || '';
+    return el;
+  }
+
   function parseVideoId(value) {
     try {
-      const u = new URL(value); let id = '';
-      if (u.hostname === 'youtu.be') id = u.pathname.split('/').filter(Boolean)[0] || '';
-      else if (u.hostname === 'youtube.com' || u.hostname.endsWith('.youtube.com')) {
-        id = u.searchParams.get('v') || ((u.pathname.match(/^\/(?:live|shorts|embed)\/([^/?]+)/) || [])[1] || '');
+      const u = new URL(value);
+      let id = '';
+
+      if (u.hostname === 'youtu.be') {
+        id = u.pathname.split('/').filter(Boolean)[0] || '';
+      } else if (
+        u.hostname === 'youtube.com' ||
+        u.hostname.endsWith('.youtube.com')
+      ) {
+        id = u.searchParams.get('v') ||
+          ((u.pathname.match(/^\/(?:live|shorts|embed)\/([^/?]+)/) || [])[1] || '');
       }
+
       return /^[A-Za-z0-9_-]{6,}$/.test(id) ? id : null;
-    } catch (_) { return null; }
+    } catch (_) {
+      return null;
+    }
   }
+
   async function api(path) {
-    if (!accessToken) throw new Error('Connect your Google account first.');
-    const response = await fetch('https://www.googleapis.com/youtube/v3/' + path, {headers:{Authorization:'Bearer ' + accessToken}});
+    if (!accessToken) {
+      throw new Error('Connect your Google account first.');
+    }
+
+    const response = await fetch(
+      'https://www.googleapis.com/youtube/v3/' + path,
+      {
+        headers: {
+          Authorization: 'Bearer ' + accessToken
+        }
+      }
+    );
+
     const data = await response.json();
-    if (!response.ok) throw new Error((data.error && data.error.message) || ('YouTube API error ' + response.status));
+
+    if (!response.ok) {
+      throw new Error(
+        (data.error && data.error.message) ||
+        ('YouTube API error ' + response.status)
+      );
+    }
+
     return data;
   }
+
   function addVideo(video) {
-    const item = document.createElement('div'); item.className = 'item';
-    const title = safeText('b', video.snippet && video.snippet.title || 'Untitled video');
-    const date = safeText('small', (video.snippet && video.snippet.publishedAt ? new Date(video.snippet.publishedAt).toLocaleString() : '') + ' · Video ID: ' + video.id);
-    const link = document.createElement('a'); link.href = 'https://www.youtube.com/watch?v=' + encodeURIComponent(video.id); link.target = '_blank'; link.rel = 'noopener'; link.textContent = 'Open on YouTube';
-    item.append(title,date,document.createElement('br'),link); $('videoList').append(item);
+    const item = document.createElement('div');
+    item.className = 'item';
+
+    const title = safeText(
+      'b',
+      video.snippet && video.snippet.title || 'Untitled video'
+    );
+
+    const date = safeText(
+      'small',
+      (video.snippet && video.snippet.publishedAt
+        ? new Date(video.snippet.publishedAt).toLocaleString()
+        : '') + ' · Video ID: ' + video.id
+    );
+
+    const link = document.createElement('a');
+    link.href = 'https://www.youtube.com/watch?v=' +
+      encodeURIComponent(video.id);
+    link.target = '_blank';
+    link.rel = 'noopener';
+    link.textContent = 'Open on YouTube';
+
+    item.append(title, date, document.createElement('br'), link);
+    $('videoList').append(item);
   }
+
   async function loadChannel() {
-    status('libraryStatus','Reading your channel information…');
-    const data = await api('channels?part=snippet,contentDetails&mine=true');
+    status('libraryStatus', 'Reading your channel information…');
+
+    const data = await api(
+      'channels?part=snippet,contentDetails&mine=true'
+    );
+
     const channel = data.items && data.items[0];
-    if (!channel) throw new Error('No YouTube channel was returned for this Google account. Check that this is the channel-owning account.');
-    $('channelInfo').textContent = 'Connected channel: ' + channel.snippet.title;
+
+    if (!channel) {
+      throw new Error(
+        'No YouTube channel was returned. Check that this Google account owns your PraCorsair channel.'
+      );
+    }
+
+    $('channelInfo').textContent =
+      'Connected channel: ' + channel.snippet.title;
+
     uploadsPlaylistId = channel.contentDetails.relatedPlaylists.uploads;
-    $('videoList').replaceChildren(); nextPageToken = null;
+
+    $('videoList').replaceChildren();
+    nextPageToken = null;
+
     await loadUploads();
+
     $('disconnectBtn').classList.remove('hidden');
   }
+
   async function loadUploads() {
     if (!uploadsPlaylistId) return;
-    status('libraryStatus','Loading channel uploads…');
-    const suffix = nextPageToken ? '&pageToken=' + encodeURIComponent(nextPageToken) : '';
-    const data = await api('playlistItems?part=snippet,contentDetails&maxResults=25&playlistId=' + encodeURIComponent(uploadsPlaylistId) + suffix);
-    const ids = (data.items || []).map(x => x.contentDetails && x.contentDetails.videoId).filter(Boolean);
+
+    status('libraryStatus', 'Loading channel uploads…');
+
+    const suffix = nextPageToken
+      ? '&pageToken=' + encodeURIComponent(nextPageToken)
+      : '';
+
+    const data = await api(
+      'playlistItems?part=snippet,contentDetails&maxResults=25&playlistId=' +
+      encodeURIComponent(uploadsPlaylistId) + suffix
+    );
+
+    const ids = (data.items || [])
+      .map(x => x.contentDetails && x.contentDetails.videoId)
+      .filter(Boolean);
+
     if (ids.length) {
-      const videos = await api('videos?part=snippet,status,contentDetails&id=' + ids.join(','));
+      const videos = await api(
+        'videos?part=snippet,status,contentDetails&id=' + ids.join(',')
+      );
+
       (videos.items || []).forEach(addVideo);
     }
+
     nextPageToken = data.nextPageToken || null;
+
     $('moreBtn').classList.toggle('hidden', !nextPageToken);
-    status('libraryStatus', 'Showing ' + $('videoList').children.length + ' uploads from your channel.', 'ok');
+
+    status(
+      'libraryStatus',
+      'Showing ' + $('videoList').children.length +
+      ' uploads from your channel.',
+      'ok'
+    );
   }
+
   function initialiseGoogle() {
-    if (!config.googleClientId || config.googleClientId.startsWith('REPLACE_')) {
-      status('authStatus','Add your OAuth Web client ID to config.js after creating it in Google Cloud.'); return;
+    if (!config.googleClientId ||
+        config.googleClientId.startsWith('REPLACE_')) {
+      status(
+        'authStatus',
+        'Google OAuth Client ID is missing from the page.',
+        'warn'
+      );
+      return;
     }
+
+    let attempts = 0;
+
     const timer = setInterval(() => {
-      if (window.google && google.accounts && google.accounts.oauth2) {
+      attempts++;
+
+      if (
+        window.google &&
+        google.accounts &&
+        google.accounts.oauth2
+      ) {
         clearInterval(timer);
+
         tokenClient = google.accounts.oauth2.initTokenClient({
           client_id: config.googleClientId,
           scope: 'https://www.googleapis.com/auth/youtube.readonly',
+
           callback: async response => {
-            if (response.error) { status('authStatus','Google sign-in failed: ' + response.error,'warn'); return; }
+            if (response.error) {
+              status(
+                'authStatus',
+                'Google sign-in failed: ' + response.error,
+                'warn'
+              );
+              return;
+            }
+
             accessToken = response.access_token;
-            status('authStatus','Google sign-in successful. Reading channel information…','ok');
-            try { await loadChannel(); status('authStatus','Connected successfully. Read-only YouTube access is active.','ok'); }
-            catch (error) { status('authStatus',error.message,'warn'); }
+
+            status(
+              'authStatus',
+              'Google sign-in successful. Reading channel information…',
+              'ok'
+            );
+
+            try {
+              await loadChannel();
+
+              status(
+                'authStatus',
+                'Connected successfully. Read-only YouTube access is active.',
+                'ok'
+              );
+            } catch (error) {
+              status('authStatus', error.message, 'warn');
+            }
           }
         });
+
         $('connectBtn').disabled = false;
-        status('authStatus','Ready to connect. Sign in with the Google account that owns your PraCorsair channel.');
+
+        status(
+          'authStatus',
+          'Ready to connect. Sign in with the Google account that owns your PraCorsair channel.',
+          'ok'
+        );
+
+      } else if (attempts >= 100) {
+        clearInterval(timer);
+
+        status(
+          'authStatus',
+          'Google sign-in library did not load. Check your internet connection or try refreshing the page.',
+          'warn'
+        );
       }
     }, 150);
-    setTimeout(() => clearInterval(timer), 15000);
   }
-  $('connectBtn').addEventListener('click', () => { if (tokenClient) tokenClient.requestAccessToken({prompt:'select_account'}); });
-  $('disconnectBtn').addEventListener('click', () => {
-    if (accessToken && window.google && google.accounts && google.accounts.oauth2) google.accounts.oauth2.revoke(accessToken, () => {});
-    accessToken = null; uploadsPlaylistId = null; nextPageToken = null; $('channelInfo').textContent = ''; $('videoList').replaceChildren(); $('moreBtn').classList.add('hidden'); $('disconnectBtn').classList.add('hidden'); status('authStatus','Disconnected.'); status('libraryStatus','Not connected.');
+
+  $('connectBtn').addEventListener('click', () => {
+    if (tokenClient) {
+      tokenClient.requestAccessToken({
+        prompt: 'select_account'
+      });
+    }
   });
-  $('moreBtn').addEventListener('click', async () => { try { await loadUploads(); } catch(e) { status('libraryStatus',e.message,'warn'); } });
+
+  $('disconnectBtn').addEventListener('click', () => {
+    if (
+      accessToken &&
+      window.google &&
+      google.accounts &&
+      google.accounts.oauth2
+    ) {
+      google.accounts.oauth2.revoke(accessToken, () => {});
+    }
+
+    accessToken = null;
+    uploadsPlaylistId = null;
+    nextPageToken = null;
+
+    $('channelInfo').textContent = '';
+    $('videoList').replaceChildren();
+    $('moreBtn').classList.add('hidden');
+    $('disconnectBtn').classList.add('hidden');
+
+    status('authStatus', 'Disconnected.');
+    status('libraryStatus', 'Not connected.');
+  });
+
+  $('moreBtn').addEventListener('click', async () => {
+    try {
+      await loadUploads();
+    } catch (e) {
+      status('libraryStatus', e.message, 'warn');
+    }
+  });
+
   $('inspectBtn').addEventListener('click', async () => {
-    const id = parseVideoId($('videoUrl').value.trim()); $('inspectMeta').replaceChildren();
-    if (!id) { status('inspectStatus','Enter a valid YouTube video, Shorts or livestream URL.','warn'); return; }
+    const id = parseVideoId($('videoUrl').value.trim());
+
+    $('inspectMeta').replaceChildren();
+
+    if (!id) {
+      status(
+        'inspectStatus',
+        'Enter a valid YouTube video, Shorts or livestream URL.',
+        'warn'
+      );
+      return;
+    }
+
     try {
       if (accessToken) {
-        const data = await api('videos?part=snippet,status&id=' + encodeURIComponent(id));
+        const data = await api(
+          'videos?part=snippet,status&id=' + encodeURIComponent(id)
+        );
+
         if (data.items && data.items[0]) {
-          const v = data.items[0]; status('inspectStatus','Video metadata retrieved through your authorised Google account. This is not video-content analysis.','ok');
-          $('inspectMeta').append(safeText('b',v.snippet.title),safeText('p','Channel: ' + v.snippet.channelTitle),safeText('p','Privacy status: ' + ((v.status && v.status.privacyStatus) || 'not returned')),safeText('small','Video ID: ' + id)); return;
+          const v = data.items[0];
+
+          status(
+            'inspectStatus',
+            'Video metadata retrieved through your authorised Google account. This is not video-content analysis.',
+            'ok'
+          );
+
+          $('inspectMeta').append(
+            safeText('b', v.snippet.title),
+            safeText('p', 'Channel: ' + v.snippet.channelTitle),
+            safeText(
+              'p',
+              'Privacy status: ' +
+              ((v.status && v.status.privacyStatus) || 'not returned')
+            ),
+            safeText('small', 'Video ID: ' + id)
+          );
+
+          return;
         }
       }
-      const response = await fetch('https://www.youtube.com/oembed?url=' + encodeURIComponent('https://www.youtube.com/watch?v=' + id) + '&format=json');
-      if (!response.ok) throw new Error('No metadata was returned. This video may be private or unavailable to the signed-in account.');
-      const meta = await response.json(); status('inspectStatus','Public metadata retrieved. This is not video-content analysis.','ok'); $('inspectMeta').append(safeText('b',meta.title),safeText('p','Channel: ' + meta.author_name),safeText('small','Video ID: ' + id));
-    } catch (error) { status('inspectStatus',error.message,'warn'); }
+
+      const response = await fetch(
+        'https://www.youtube.com/oembed?url=' +
+        encodeURIComponent('https://www.youtube.com/watch?v=' + id) +
+        '&format=json'
+      );
+
+      if (!response.ok) {
+        throw new Error(
+          'No metadata was returned. This video may be private or unavailable to the signed-in account.'
+        );
+      }
+
+      const meta = await response.json();
+
+      status(
+        'inspectStatus',
+        'Public metadata retrieved. This is not video-content analysis.',
+        'ok'
+      );
+
+      $('inspectMeta').append(
+        safeText('b', meta.title),
+        safeText('p', 'Channel: ' + meta.author_name),
+        safeText('small', 'Video ID: ' + id)
+      );
+
+    } catch (error) {
+      status('inspectStatus', error.message, 'warn');
+    }
   });
-  $('clearBtn').addEventListener('click', () => { $('videoUrl').value=''; $('inspectMeta').replaceChildren(); status('inspectStatus','Waiting for a video URL.'); });
+
+  $('clearBtn').addEventListener('click', () => {
+    $('videoUrl').value = '';
+    $('inspectMeta').replaceChildren();
+    status('inspectStatus', 'Waiting for a video URL.');
+  });
+
   initialiseGoogle();
+
 })();
 </script>
+
 </body>
 </html>
