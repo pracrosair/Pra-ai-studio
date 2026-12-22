@@ -1,4 +1,6 @@
-// Google OAuth 2.0 Web client ID only. Never place a client secret in browser code.
+// PraCorsair AI Studio - Google OAuth configuration
+// Public OAuth Client ID only. Never add a Client Secret here.
+
 window.PRA_CORSAIR_CONFIG = {
-  googleClientId: "REPLACE_WITH_OAUTH_WEB_CLIENT_ID.apps.googleusercontent.com"
+  googleClientId: "785431379308-340ndcjiu438s8qv5bvp32r1hig37me3.apps.googleusercontent.com"
 };
