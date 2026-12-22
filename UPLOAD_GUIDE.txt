@@ -1,0 +1,32 @@
+PRA CORSAIR AI STUDIO — GITHUB PAGES TEST DEPLOYMENT
+
+CONTENTS
+- index.html: mobile web UI, Google OAuth token sign-in, channel uploads listing and metadata lookup
+- config.js: OAuth client ID placeholder
+- privacy.html and terms.html: linked policy pages
+
+IMPORTANT SCOPE
+This is a static test connector. It requests the YouTube Data API youtube.readonly scope. It displays channel/video metadata only. It does not download YouTube video files, analyse frames, render Shorts, upscale video, or publish content.
+
+UPLOAD FROM ANDROID
+1. Download and extract this ZIP using Samsung My Files.
+2. Open https://github.com/pracrosair/Pra-ai-studio
+3. Tap Add file -> Upload files. If those controls are missing, use Chrome menu -> Desktop site.
+4. Upload index.html, config.js, privacy.html and terms.html from the extracted folder.
+5. Commit the changes to the main branch. Do not upload passwords, tokens, or client secrets.
+6. In the repository, open Settings -> Pages.
+7. Under Build and deployment choose Deploy from a branch; branch main; folder /(root); tap Save.
+8. When GitHub Pages shows the published address, visit: https://pracrosair.github.io/Pra-ai-studio/
+
+GOOGLE OAUTH SETUP AFTER HOSTING
+1. In Google Cloud, keep the app in Testing and add pracrosair@gmail.com as a test user.
+2. Create an OAuth Client ID of type Web application.
+3. Authorized JavaScript origin: https://pracrosair.github.io
+4. The GIS popup token flow used here does not need an Authorized redirect URI; leave that section empty.
+5. Put the OAuth Web client ID into config.js, replacing REPLACE_WITH_OAUTH_WEB_CLIENT_ID.apps.googleusercontent.com. The client ID is public; never put a client secret in the browser.
+6. Save config.js in GitHub and reload the Pages site.
+
+DOMAIN NOTE
+GitHub Pages is useful for a private test-user setup, but Google requires domains used for production brand verification to be verified domains you control. A custom domain may be needed before production verification.
+
+If Google Cloud rejects the github.io origin/domain, stop there and send a screenshot; do not invent another origin.
